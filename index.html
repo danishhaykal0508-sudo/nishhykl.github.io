@@ -1,82 +1,213 @@
-<!DOCTYPE html>
-<html lang="ms">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>E-Portfolio </title>
-
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Muhammad Danish Haykal Bin Amran's e-portfolio on software development and network security.">
+  <title>Muhammad Danish Haykal | Software Development Portfolio</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #222;
-      background: #f4f7fb;
-    }
-
-    header, section {
-      background: white;
-      padding: 20px;
-      margin-bottom: 18px;
-      border-radius: 12px;
-    }
-
-    h1, h2 {
-      color: #174a7e;
-    }
-
-    a {
-      color: #075bb5;
-    }
+    :root{--bg:#09111f;--panel:#101c2e;--panel2:#132239;--ink:#eef4ff;--muted:#a6b4c9;--line:#263a55;--cyan:#54d6d0;--lime:#c9f27a;--gold:#ffc879;--blue:#88aaff;--radius:22px;--max:1120px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:radial-gradient(ellipse at 8% 0%,#173252 0,transparent 28rem),var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--cyan);text-underline-offset:3px}a:hover{color:var(--lime)}button{font:inherit}.wrap{width:min(calc(100% - 40px),var(--max));margin:auto}.topbar{position:sticky;top:0;z-index:10;background:#09111feF;backdrop-filter:blur(16px);border-bottom:1px solid #263a5580}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:800;letter-spacing:.02em;color:var(--ink);text-decoration:none;white-space:nowrap}.brand span{color:var(--cyan)}.navlinks{display:flex;align-items:center;gap:20px}.navlinks a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:650}.navlinks a:hover{color:var(--ink)}.menu{display:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;border-radius:12px}
+    .hero{padding:86px 0 64px}.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:44px;align-items:center}.eyebrow,.kicker{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:.77rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.eyebrow:before{content:"";width:25px;height:1px;background:var(--cyan)}h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.02;letter-spacing:-.055em;margin:20px 0 18px}.hero h1 span{color:var(--cyan)}.lead{max-width:700px;color:#c0ccdd;font-size:1.15rem}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}.btn{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:11px 18px;color:var(--ink);text-decoration:none;font-weight:750;background:#132239}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#06141b}.btn:hover{transform:translateY(-1px);text-decoration:none}.hero-card{border:1px solid #355371;background:linear-gradient(145deg,#162a42,#0d1828);border-radius:28px;padding:28px;box-shadow:0 22px 70px #0004}.avatar{width:70px;height:70px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--lime));color:#0a1720;font-size:1.5rem;font-weight:900;margin-bottom:20px}.hero-card h2{margin:0 0 6px;font-size:1.25rem}.hero-card p{margin:0;color:var(--muted)}.facts{display:grid;gap:14px;margin-top:22px}.fact{padding-top:14px;border-top:1px solid var(--line)}.fact b{display:block;color:var(--ink);font-size:.93rem}.fact span{color:var(--muted);font-size:.89rem}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chip{border:1px solid #344b65;color:#d1deef;background:#14243a;border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:650}
+    section{padding:68px 0;border-top:1px solid #263a5575}.section-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:28px}.section-head h2{font-size:clamp(1.8rem,3.5vw,2.7rem);line-height:1.1;letter-spacing:-.035em;margin:8px 0 0}.section-head p{max-width:540px;color:var(--muted);margin:0}.grid{display:grid;gap:16px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:linear-gradient(160deg,#111f33,#0e1929);border:1px solid var(--line);border-radius:var(--radius);padding:23px}.card h3{margin:7px 0 9px;font-size:1.17rem;line-height:1.3}.card p{color:#bac7d8;margin:0 0 12px}.card ul{margin:8px 0 0;padding-left:19px;color:#c4d0df}.card li{margin:5px 0}.card .label{color:var(--cyan);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.subhead{color:var(--lime);font-size:.77rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:18px 0 3px}.muted{color:var(--muted)}.callout{border-left:3px solid var(--gold);padding:12px 16px;background:#ffc87912;border-radius:0 14px 14px 0;color:#d9e2ed}.card-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.small-link{font-size:.9rem;font-weight:750;text-decoration:none}
+    .selected{background:linear-gradient(125deg,#11243a,#102b35);border-color:#347072}.selected-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:start}.selected h3{font-size:1.65rem;margin:0 0 12px}.security-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}.security-item{padding:13px 15px;border:1px solid #31516a;border-radius:14px;background:#0c1b2a;color:#d9e6f2;font-size:.9rem}.future-card{min-height:100%}.future-card .number{font-size:2rem;color:var(--cyan);font-weight:900;line-height:1}.future-card h3{margin-top:15px}.skill-note{color:var(--muted);margin:0 0 17px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:18px;background:#0e1929}table{width:100%;border-collapse:collapse;min-width:860px}th,td{text-align:left;vertical-align:top;padding:15px 16px;border-bottom:1px solid #263a55}th{color:#aee8e1;background:#14243a;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}td{color:#c8d3e2;font-size:.91rem}td:first-child{color:var(--ink);font-weight:750}tr:last-child td{border-bottom:0}.gap{white-space:nowrap;color:var(--gold);font-weight:800}
+    .plan{counter-reset:plan}.plan-row{display:grid;grid-template-columns:1.05fr 1.5fr 1.2fr .65fr;gap:15px;align-items:start;padding:17px 0;border-bottom:1px solid var(--line)}.plan-row.head{font-size:.76rem;color:var(--cyan);font-weight:850;text-transform:uppercase;letter-spacing:.08em;padding-top:0}.plan-row>div{color:#c5d0df}.plan-row strong{color:var(--ink)}.timeline{color:var(--lime)!important;font-weight:800}.reflection{display:grid;grid-template-columns:1fr 1fr;gap:14px}.qa{padding:20px;border-radius:18px;background:#101e31;border:1px solid var(--line)}.qa h3{font-size:1rem;margin:0 0 9px;color:var(--cyan)}.qa p{margin:0;color:#c4d0df}
+    .evidence-img{width:100%;height:220px;object-fit:cover;object-position:center;border-radius:14px;border:1px solid var(--line);background:#0a1422}.evidence-card{display:flex;flex-direction:column}.evidence-card .card-foot{margin-top:auto;padding-top:12px}.reference-list{display:grid;gap:13px}.ref{padding:15px 0;border-bottom:1px solid var(--line);color:#c5d0df;font-size:.92rem;overflow-wrap:anywhere}.ref:last-child{border:0}.ref a{display:block;margin-top:4px}.goal-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}.goal{padding:10px 12px;border-radius:12px;background:#101f32;color:#d5e1ef;border:1px solid #263d58;font-size:.9rem}.goal:before{content:"↗";color:var(--lime);font-weight:900;margin-right:8px}.footer{padding:32px 0 50px;color:var(--muted);font-size:.87rem;border-top:1px solid var(--line)}.footer strong{color:var(--ink)}.backtop{float:right;text-decoration:none}
+    @media(max-width:920px){.navlinks{gap:12px}.navlinks a{font-size:.82rem}.hero-grid{grid-template-columns:1.1fr .9fr;gap:25px}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three .card:last-child{grid-column:1/-1}}
+    @media(max-width:700px){.wrap{width:min(calc(100% - 28px),var(--max))}.nav{min-height:64px}.menu{display:inline-flex}.navlinks{display:none;position:absolute;top:64px;left:0;right:0;padding:18px 22px 22px;background:#09111f;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.navlinks a{font-size:.96rem}.hero{padding:55px 0 45px}.hero-grid,.selected-grid{grid-template-columns:1fr}.hero-card{padding:22px}.section-head{display:block}.section-head p{margin-top:12px}.grid.two,.grid.three{grid-template-columns:1fr}.grid.three .card:last-child{grid-column:auto}.plan-row{grid-template-columns:1fr 1fr;gap:6px 14px}.plan-row.head{display:none}.plan-row div:nth-child(1):before{content:"Goal";display:block;color:var(--cyan);font-size:.7rem;text-transform:uppercase;font-weight:800}.plan-row div:nth-child(2):before{content:"Action";display:block;color:var(--cyan);font-size:.7rem;text-transform:uppercase;font-weight:800}.plan-row div:nth-child(3):before{content:"Evidence";display:block;color:var(--cyan);font-size:.7rem;text-transform:uppercase;font-weight:800}.plan-row div:nth-child(4):before{content:"Timeline";display:block;color:var(--cyan);font-size:.7rem;text-transform:uppercase;font-weight:800}.reflection{grid-template-columns:1fr}.goal-list{grid-template-columns:1fr}.security-list{grid-template-columns:1fr 1fr}section{padding:52px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   </style>
 </head>
-
 <body>
-  <header>
-    <h1>Hai, saya MUHAMMAD DANISH HAYKAL BIN AMRAN </h1>
-    <p>Pelajar SOFTWARE DEVELOPMENT di UNISZA.</p>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home">DANISH<span>.</span></a>
+      <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#careers">Career Paths</a><a href="#selected">My Choice</a><a href="#future">Future</a><a href="#skills">Skills</a><a href="#plan">Plan</a><a href="#reflection">Reflection</a><a href="#evidence">Evidence</a><a href="#references">References</a>
+      </nav>
+    </div>
   </header>
 
-  <section>
-    <h2>Tentang Saya</h2>
-    <p>
-      Saya seorang pelajar yang berminat dalam [minat kamu].
-      Saya sedang belajar tentang [perkara yang kamu belajar].
-    </p>
-  </section>
+  <main id="home">
+    <div class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">E-Portfolio · CSA30203</div>
+          <h1>Building useful software.<br><span>Learning to build it securely.</span></h1>
+          <p class="lead">I am Muhammad Danish Haykal Bin Amran, a Computer Science student interested in software and web development. I want to create applications that are practical, reliable, and secure.</p>
+          <div class="actions"><a class="btn primary" href="#careers">Explore my career paths <span aria-hidden="true">↓</span></a><a class="btn" href="#plan">View my development plan</a></div>
+          <div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">Software Development</span><span class="chip">Network Security</span></div>
+        </div>
+        <aside class="hero-card" aria-label="Profile summary">
+          <div class="avatar" aria-hidden="true">MD</div>
+          <h2>Muhammad Danish Haykal Bin Amran</h2>
+          <p>Bachelor of Computer Science (Software Development) with Honours</p>
+          <div class="facts">
+            <div class="fact"><b>University</b><span>Universiti Sultan Zainal Abidin (UniSZA)</span></div>
+            <div class="fact"><b>Academic cohort</b><span>2024/25</span></div>
+            <div class="fact"><b>Career direction</b><span>Software Developer · Web Application Development</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
 
-  <section>
-    <h2>Kemahiran</h2>
-    <ul>
-      <li>[Contoh: Java]</li>
-      <li>[Contoh: HTML dan CSS]</li>
-      <li>[Contoh: MySQL]</li>
-    </ul>
-  </section>
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><div><span class="kicker">01 · About me</span><h2>Academic background & direction</h2></div><p>My studies and interests are guiding me toward software development, with security as an important part of building dependable applications.</p></div>
+        <div class="grid two">
+          <article class="card"><span class="label">My background</span><h3>Computer Science · Software Development</h3><p>I am studying for a Bachelor of Computer Science (Software Development) with Honours at UniSZA. My coursework helps me develop programming, software design, and system-development skills.</p><p>I am confident using Java and Python, and I have used Android Studio, GitHub, Visual Studio Code, MySQL Workbench, XAMPP, Firebase, and AppSheet in learning and system-development work.</p></article>
+          <article class="card"><span class="label">Work that interests me</span><h3>Creating helpful applications and websites</h3><p>I enjoy writing code, solving programming problems, and turning user needs into useful systems. I am especially interested in connecting applications to databases and learning how to protect them from security threats.</p><p>My initial career aspiration is to become a Software Developer, especially in web application development, and later build stronger skills in secure software development.</p></article>
+        </div>
+        <div class="card" style="margin-top:16px"><span class="label">Academic system work</span><div class="grid two" style="margin-top:8px">
+          <div><h3>University Sport Facility Booking System</h3><p>Mobile system work focused on facility availability and student bookings, including requirements, database design, and Flutter/PHP/MySQL implementation work.</p></div>
+          <div><h3>Smart Logistics Mobile System</h3><p>System analysis and design work for parcel arrival, trip assignment, driver tracking, delivery sequence, and proof of delivery. This work strengthened my understanding of user requirements, data models, and secure handling of system information.</p></div>
+        </div></div>
+        <div class="card" style="margin-top:16px"><span class="label">Personal development goals</span><h3>What I am working toward</h3><div class="goal-list">
+          <div class="goal">Aim to place in the Top 5 of the Top Coders competition.</div><div class="goal">Work toward Dean’s List recognition each semester.</div><div class="goal">Take part in a hackathon and gain practical experience.</div><div class="goal">Complete the “How Hackers Break Into AI” programme and earn its Network Security certificate.</div><div class="goal">Aim to represent UniSZA in a university-level round of Top Coders.</div>
+        </div><p class="muted" style="margin:13px 0 0;font-size:.88rem">These are future goals, not claims of achievements already completed.</p></div>
+      </div>
+    </section>
 
-  <section>
-    <h2>Projek Saya</h2>
-    <h3>[Nama Projek]</h3>
-    <p>
-      Projek ini dibina untuk [tujuan projek].
-      Peranan saya ialah [apa yang kamu buat].
-      Teknologi yang digunakan: [senarai teknologi].
-    </p>
-  </section>
+    <section id="careers">
+      <div class="wrap">
+        <div class="section-head"><div><span class="kicker">02 · Career exploration</span><h2>Three paths I explored</h2></div><p>These roles show different ways software and IT work connect with security. The Y3 and Infineon advertisements focus mainly on software or applications; Texas Instruments explicitly lists security and network duties.</p></div>
+        <div class="grid three">
+          <article class="card"><span class="label">Path 01 · Software development</span><h3>Executive, Software (Work From Home)<br><span class="muted">Y3 Technologies</span></h3>
+            <div class="subhead">Responsibilities</div><p>Develop scalable software, write and test code, troubleshoot issues, document projects, support implementation, and collaborate with other teams.</p>
+            <div class="subhead">Technical skills</div><p>Java, object-oriented programming, Spring, Hibernate, MVC, Spring Boot, RESTful services, HTML5, and PostgreSQL.</p>
+            <div class="subhead">Professional skills</div><p>Communication, teamwork, problem-solving, self-motivation, and continuous learning.</p>
+            <div class="subhead">Qualification & progression</div><p>Bachelor’s degree in Computer Science, IT, or a related field; the advertisement asks for 1–3 years of experience. Possible path: Junior Developer → Developer → Senior Developer → Technical Lead or Software Architect.</p>
+            <div class="subhead">Industry & security link</div><p>IT and software services, including supply-chain and logistics solutions. Security is not specified in this listing, but secure coding and protecting application data are relevant to software development.</p>
+            <div class="card-foot"><a class="small-link" href="https://my.linkedin.com/jobs/view/executive-software-work-from-home-at-y3-technologies-4495054579" target="_blank" rel="noopener">View Y3 job advertisement ↗</a></div>
+          </article>
+          <article class="card"><span class="label">Path 02 · Enterprise applications</span><h3>Senior Specialist, Information Technology<br><span class="muted">Infineon Technologies</span></h3>
+            <div class="subhead">Responsibilities</div><p>Support HR Compensation and Benefits applications, understand business needs, develop requested changes, fix bugs, and help deliver system implementations and daily operations.</p>
+            <div class="subhead">Technical skills</div><p>PL/SQL, .NET, Python, HTML, CSS, JavaScript, XML, Visual Studio, and basic SAP HCM or SuccessFactors knowledge.</p>
+            <div class="subhead">Professional skills</div><p>English communication, consulting, troubleshooting, collaboration with global teams, and translating business needs into solutions.</p>
+            <div class="subhead">Qualification & progression</div><p>A relevant degree is preferred, with at least 3 years of related experience. Possible path: Application Support Analyst → IT Application Specialist → Senior Specialist → Enterprise Applications Consultant.</p>
+            <div class="subhead">Industry & security link</div><p>Semiconductor and electronics manufacturing. Security is not listed as a main duty, but HR applications require careful handling of employee information and access.</p>
+            <div class="card-foot"><a class="small-link" href="https://my.linkedin.com/jobs/view/senior-specialist-information-technology-at-infineon-technologies-4479535114" target="_blank" rel="noopener">View Infineon job advertisement ↗</a></div>
+          </article>
+          <article class="card"><span class="label">Path 03 · Security & networks</span><h3>2027 Intake Information Technology Intern<br><span class="muted">Texas Instruments</span></h3>
+            <div class="subhead">Responsibilities</div><p>The listing offers several tracks. Security and network tasks include supporting security controls, maintaining systems, and helping plan or implement local and wide-area networks.</p>
+            <div class="subhead">Technical skills</div><p>Basic networking, Windows or Unix, databases, programming or scripting, security controls, IP, and VoIP.</p>
+            <div class="subhead">Professional skills</div><p>Communication, teamwork, adaptability, time management, initiative, and analytical problem-solving.</p>
+            <div class="subhead">Qualification & progression</div><p>Currently pursuing a relevant bachelor’s degree, GPA of at least 3.3/4.0, and availability for a 5–6 month internship. Possible path: IT Intern → Junior Network or Security Administrator → Security or Network Engineer.</p>
+            <div class="subhead">Industry & security link</div><p>Semiconductor manufacturing and corporate IT. This is the most directly security-related listing because it mentions security controls, defenses, and countermeasures.</p>
+            <div class="card-foot"><a class="small-link" href="https://my.linkedin.com/jobs/view/2027-intake-information-technology-intern-6-months-internship-duration-at-texas-instruments-4478196486" target="_blank" rel="noopener">View Texas Instruments job advertisement ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-  <section>
-    <h2>Refleksi</h2>
-    <p>
-      Melalui projek dan pembelajaran saya, saya belajar [perkara yang dipelajari].
-      Saya ingin meningkatkan kemahiran dalam [kemahiran yang ingin diperbaiki].
-    </p>
-  </section>
+    <section id="selected">
+      <div class="wrap">
+        <div class="section-head"><div><span class="kicker">03 · My selected career</span><h2>Software Developer at Y3 Technologies</h2></div><p>The Y3 advertisement is a full-time software role, not an internship. It is the closest match to my current software-development interests.</p></div>
+        <div class="card selected selected-grid">
+          <div><h3>Why this path fits me</h3><p>I selected this career because I want to design, develop, and improve software and web applications. The role’s focus on Java, code quality, testing, and teamwork matches the areas I am studying and want to grow in.</p><p>My Bachelor of Computer Science (Software Development) with Honours gives me a foundation in programming and system development. I have used Java and Python and development tools such as Android Studio, VS Code, GitHub, MySQL Workbench, XAMPP, Firebase, and AppSheet.</p><p>Y3’s role asks for additional experience with Spring, Hibernate, MVC, REST services, and PostgreSQL. These are skills I plan to strengthen.</p></div>
+          <div><div class="subhead">Where network security applies</div><p>Although the Y3 advertisement does not specifically list cybersecurity duties, software applications use networks to communicate and may store sensitive data. Security practices throughout the development lifecycle can help reduce software vulnerabilities (Souppaya et al., 2022).</p><div class="security-list"><div class="security-item">Write secure code and review it for weaknesses.</div><div class="security-item">Use authentication and authorization so users access only permitted information.</div><div class="security-item">Protect data stored in databases and sent between applications.</div><div class="security-item">Secure APIs, validate input, test applications, and fix vulnerabilities before release.</div></div><p class="muted" style="font-size:.86rem;margin:15px 0 0">These are relevant security responsibilities for a software developer; they are not stated as duties in the Y3 advertisement. OWASP guidance covers API authentication, authorization, input validation, and HTTPS (OWASP Cheat Sheet Series Team, n.d.).</p></div>
+        </div>
+      </div>
+    </section>
 
-  <section>
-    <h2>Hubungi Saya</h2>
-    <p>E-mel: [alamat e-mel kamu]</p>
-  </section>
+    <section id="future">
+      <div class="wrap">
+        <div class="section-head"><div><span class="kicker">04 · Looking ahead</span><h2>Future prospects & emerging developments</h2></div><p>Two developments may change how software developers build and protect applications.</p></div>
+        <div class="grid two">
+          <article class="card future-card"><div class="number">01</div><h3>AI-assisted software development</h3><p>AI tools may help developers create and test code faster. Developers will still need to check generated code because it can contain errors or security weaknesses. NIST has published secure-development practices specifically for generative AI systems (Booth et al., 2024).</p><div class="subhead">Skills I may need</div><p>Review AI-generated code, understand secure coding, use code review and automated testing, and avoid exposing sensitive data to unapproved tools.</p></article>
+          <article class="card future-card"><div class="number">02</div><h3>Increasing cyber threats</h3><p>As software and APIs become targets for attacks, developers will need to consider security throughout development, not only after an application is released. Secure development practices can reduce vulnerabilities (Souppaya et al., 2022).</p><div class="subhead">Skills I may need</div><p>Improve my knowledge of authentication, access control, API security, data protection, secure communication, and vulnerability testing.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head"><div><span class="kicker">05 · Self-assessment</span><h2>Transferable skills & competency gaps</h2></div><p>These capability levels are my current self-assessment based on my studies, tools, and academic system work.</p></div>
+        <div class="table-wrap"><table><thead><tr><th>Career requirement</th><th>My current capability</th><th>Evidence</th><th>Gap</th><th>Improvement needed</th></tr></thead><tbody>
+          <tr><td>Java & object-oriented programming</td><td>Confident; developing enterprise-level depth</td><td>Java coursework and system assignments</td><td class="gap">Minor–moderate</td><td>Practise larger Java applications and object-oriented design.</td></tr>
+          <tr><td>Python programming</td><td>Confident</td><td>Python programming practice and coursework</td><td class="gap">Moderate</td><td>Use Python in more projects and write maintainable code.</td></tr>
+          <tr><td>Spring, Hibernate, MVC & Spring Boot</td><td>Beginner; not yet demonstrated in my projects</td><td>These technologies are listed in the Y3 advertisement</td><td class="gap">Major</td><td>Learn Spring Boot, MVC, Hibernate, and build a small application.</td></tr>
+          <tr><td>RESTful services & APIs</td><td>Beginner</td><td>No API project has been included as evidence yet</td><td class="gap">Moderate–major</td><td>Build and test an API; learn authentication and secure communication.</td></tr>
+          <tr><td>Database knowledge</td><td>Basic–intermediate</td><td>MySQL Workbench, XAMPP, Firebase, and academic system data models</td><td class="gap">Moderate</td><td>Strengthen SQL and learn PostgreSQL and database security.</td></tr>
+          <tr><td>Unit & integration testing</td><td>Beginner; limited evidence so far</td><td>Y3 lists both types of testing; I need more practice</td><td class="gap">Moderate–major</td><td>Write unit tests and test interactions between system modules.</td></tr>
+          <tr><td>Network & application security</td><td>Foundational knowledge; currently developing</td><td>CSA30203 Computer Network Security studies</td><td class="gap">Major</td><td>Practise secure coding, access control, API security, and vulnerability testing.</td></tr>
+          <tr><td>Problem-solving & documentation</td><td>Developing</td><td>Academic requirements, system designs, and database documentation</td><td class="gap">Moderate</td><td>Record test results, design decisions, and solutions clearly.</td></tr>
+          <tr><td>Communication & teamwork</td><td>Developing</td><td>Can be evidenced with project presentations or group assignments</td><td class="gap">Moderate</td><td>Practise explaining technical ideas and contributing to team projects.</td></tr>
+        </tbody></table></div>
+        <p class="skill-note" style="margin-top:12px">My strongest current areas are Java, Python, development tools, and academic system work. My main gaps are enterprise Java frameworks, testing, and secure software development.</p>
+      </div>
+    </section>
+
+    <section id="plan">
+      <div class="wrap">
+        <div class="section-head"><div><span class="kicker">06 · Next steps</span><h2>Personal career development plan</h2></div><p>A practical 12-month plan to build skills relevant to the Y3 Software Developer role and secure application development.</p></div>
+        <div class="card">
+          <div class="plan-row head"><div>Goal</div><div>Action</div><div>Expected evidence</div><div>Timeline</div></div>
+          <div class="plan-row"><div><strong>Improve security fundamentals</strong></div><div>Complete an introductory cybersecurity course; study secure coding, authentication, access control, API security, and data protection.</div><div>Course certificate, learning notes, and a project security checklist.</div><div class="timeline">Months 1–3</div></div>
+          <div class="plan-row"><div><strong>Learn Java enterprise development</strong></div><div>Study Spring Boot, MVC, RESTful services, and Hibernate using official Spring learning guides.</div><div>A working Java web application with a GitHub README.</div><div class="timeline">Months 3–6</div></div>
+          <div class="plan-row"><div><strong>Improve database skills</strong></div><div>Work through the PostgreSQL tutorial and connect a database to my application.</div><div>Database schema, SQL examples, and application screenshots.</div><div class="timeline">Months 4–6</div></div>
+          <div class="plan-row"><div><strong>Practise software testing</strong></div><div>Write unit and integration tests, test key features, and fix issues found.</div><div>Test cases, results, and examples of fixes.</div><div class="timeline">Months 6–8</div></div>
+          <div class="plan-row"><div><strong>Build a secure portfolio project</strong></div><div>Apply OWASP guidance to a small web application; improve input validation, authentication, and API security.</div><div>GitHub project, screenshots, README, and a short security summary.</div><div class="timeline">Months 6–9</div></div>
+          <div class="plan-row"><div><strong>Gain practical and professional experience</strong></div><div>Improve my CV and portfolio, attend software or cybersecurity activities, and apply for internships or junior roles.</div><div>Updated portfolio and CV, event/course evidence, and application records.</div><div class="timeline">Months 9–12</div></div>
+        </div>
+        <p class="callout" style="margin-top:16px">Long-term goal: gain practical experience and strengthen my skills before applying for a Software Developer role like the Y3 position, which asks for 1–3 years of experience. Planned learning resources: <a href="https://spring.io/guides/gs/rest-service/" target="_blank" rel="noopener">Spring REST guide</a>, <a href="https://www.postgresql.org/docs/current/tutorial.html" target="_blank" rel="noopener">PostgreSQL tutorial</a>, and the <a href="https://devguide.owasp.org/" target="_blank" rel="noopener">OWASP Developer Guide</a>.</p>
+      </div>
+    </section>
+
+    <section id="reflection">
+      <div class="wrap">
+        <div class="section-head"><div><span class="kicker">07 · Personal reflection</span><h2>What I learned</h2></div><p>My reflection on the career paths, my current strengths, and the next steps I plan to take.</p></div>
+        <div class="reflection">
+          <article class="qa"><h3>What did I learn about my selected career?</h3><p>I learned that a Software Developer at Y3 does more than write code. The role also involves testing software, solving problems, documenting work, and collaborating with a team.</p></article>
+          <article class="qa"><h3>How has my understanding of network security changed?</h3><p>I now understand that security is connected to software development. Developers can help protect applications through secure coding, access controls, data protection, and vulnerability testing.</p></article>
+          <article class="qa"><h3>Which existing skills could help me?</h3><p>My Java and Python skills, familiarity with software development tools, and experience with academic system work can help me prepare for this career.</p></article>
+          <article class="qa"><h3>What is my most important competency gap?</h3><p>My most important gap is limited experience with enterprise Java frameworks such as Spring Boot, as well as secure software testing.</p></article>
+          <article class="qa"><h3>What is my first committed action?</h3><p>I will begin learning Spring Boot and build a small RESTful application. I will practise secure coding and test its authentication and input validation.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="evidence">
+      <div class="wrap">
+        <div class="section-head"><div><span class="kicker">08 · Supporting evidence</span><h2>Learning & career evidence</h2></div><p>Links to the job advertisements and a course-outline image supplied for this portfolio.</p></div>
+        <div class="grid two">
+          <article class="card evidence-card"><span class="label">Training programme outline</span><h3>How Hackers Break Into AI</h3><p>The supplied syllabus image covers topics such as AI agents, prompt injection, retrieval-augmented generation, and AI red teaming. It is programme material, not a certificate of completion.</p><img class="evidence-img" src="assets/how-hackers-break-into-ai-syllabus.png" alt="Syllabus image showing AI security programme topics" loading="lazy"><div class="card-foot"><a class="small-link" href="assets/how-hackers-break-into-ai-syllabus.png" target="_blank" rel="noopener">Open syllabus image ↗</a></div></article>
+          <article class="card"><span class="label">Career source evidence</span><h3>Three job advertisements</h3><p>The advertisements below support my comparison of software development, enterprise application support, and security/network internship work.</p><ul><li><a href="https://my.linkedin.com/jobs/view/executive-software-work-from-home-at-y3-technologies-4495054579" target="_blank" rel="noopener">Y3 Technologies · Executive, Software</a></li><li><a href="https://my.linkedin.com/jobs/view/senior-specialist-information-technology-at-infineon-technologies-4479535114" target="_blank" rel="noopener">Infineon · Senior Specialist Information Technology</a></li><li><a href="https://my.linkedin.com/jobs/view/2027-intake-information-technology-intern-6-months-internship-duration-at-texas-instruments-4478196486" target="_blank" rel="noopener">Texas Instruments · IT Intern</a></li></ul><div class="callout" style="margin-top:16px">The full CV screenshot and group photograph were not included in this public-ready package because they contain private contact details or other people’s faces.</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="references">
+      <div class="wrap">
+        <div class="section-head"><div><span class="kicker">09 · Sources</span><h2>References · APA 7</h2></div><p>External information is cited in the relevant sections. Personal experiences and goals are based on my own information.</p></div>
+        <div class="card reference-list">
+          <div class="ref">Booth, H., Souppaya, M., Vassilev, A., Ogata, M., Stanley, M., &amp; Scarfone, K. (2024). <i>Secure software development practices for generative AI and dual-use foundation models: An SSDF community profile</i> (NIST Special Publication No. 800-218A). National Institute of Standards and Technology.<a href="https://doi.org/10.6028/NIST.SP.800-218A" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.SP.800-218A</a></div>
+          <div class="ref">CompTIA. (n.d.). <i>CompTIA Security+ certification guide</i>.<a href="https://comptiacdn.azureedge.net/webcontent/docs/default-source/public-documents/security-701-certification-guide_oct-final-%281%29.pdf" target="_blank" rel="noopener">Open certification guide</a></div>
+          <div class="ref">Infineon Technologies AG. (n.d.). <i>Senior specialist information technology</i> [Job advertisement]. LinkedIn.<a href="https://my.linkedin.com/jobs/view/senior-specialist-information-technology-at-infineon-technologies-4479535114" target="_blank" rel="noopener">Open job advertisement</a></div>
+          <div class="ref">International Information System Security Certification Consortium. (n.d.). <i>CSSLP—Certified Secure Software Lifecycle Professional</i>.<a href="https://www.isc2.org/certifications/csslp" target="_blank" rel="noopener">https://www.isc2.org/certifications/csslp</a></div>
+          <div class="ref">National Center for O*NET Development. (2026). <i>Information security analysts</i>. O*NET OnLine.<a href="https://www.onetonline.org/link/summary/15-1212.00" target="_blank" rel="noopener">https://www.onetonline.org/link/summary/15-1212.00</a></div>
+          <div class="ref">National Center for O*NET Development. (2026). <i>Software developers</i>. O*NET OnLine.<a href="https://www.onetonline.org/link/summary/15-1252.00" target="_blank" rel="noopener">https://www.onetonline.org/link/summary/15-1252.00</a></div>
+          <div class="ref">National Institute of Standards and Technology. (n.d.). <i>NICE Framework work role videos</i>.<a href="https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-work-role-videos" target="_blank" rel="noopener">https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-work-role-videos</a></div>
+          <div class="ref">OWASP Cheat Sheet Series Team. (n.d.). <i>REST security cheat sheet</i>. OWASP Cheat Sheet Series.<a href="https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html" target="_blank" rel="noopener">https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html</a></div>
+          <div class="ref">OWASP Cheat Sheet Series Team. (n.d.). <i>Secure coding with AI cheat sheet</i>. OWASP Cheat Sheet Series.<a href="https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html" target="_blank" rel="noopener">https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html</a></div>
+          <div class="ref">OWASP Foundation. (n.d.). <i>OWASP Developer Guide</i>.<a href="https://devguide.owasp.org/" target="_blank" rel="noopener">https://devguide.owasp.org/</a></div>
+          <div class="ref">PostgreSQL Global Development Group. (n.d.). <i>Part I. Tutorial</i>. PostgreSQL documentation.<a href="https://www.postgresql.org/docs/current/tutorial.html" target="_blank" rel="noopener">https://www.postgresql.org/docs/current/tutorial.html</a></div>
+          <div class="ref">Souppaya, M., Scarfone, K., &amp; Dodson, D. (2022). <i>Secure software development framework (SSDF) version 1.1: Recommendations for mitigating the risk of software vulnerabilities</i> (NIST Special Publication No. 800-218). National Institute of Standards and Technology.<a href="https://doi.org/10.6028/NIST.SP.800-218" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.SP.800-218</a></div>
+          <div class="ref">Spring. (n.d.). <i>Building a RESTful web service</i>. Spring Guides.<a href="https://spring.io/guides/gs/rest-service/" target="_blank" rel="noopener">https://spring.io/guides/gs/rest-service/</a></div>
+          <div class="ref">Texas Instruments Incorporated. (n.d.). <i>2027 intake information technology intern (6 months internship duration)</i> [Job advertisement]. LinkedIn.<a href="https://my.linkedin.com/jobs/view/2027-intake-information-technology-intern-6-months-internship-duration-at-texas-instruments-4478196486" target="_blank" rel="noopener">Open job advertisement</a></div>
+          <div class="ref">Y3 Technologies. (n.d.). <i>Executive, software (work from home)</i> [Job advertisement]. LinkedIn.<a href="https://my.linkedin.com/jobs/view/executive-software-work-from-home-at-y3-technologies-4495054579" target="_blank" rel="noopener">Open job advertisement</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><strong>Muhammad Danish Haykal Bin Amran</strong> · CSA30203 Special Topics in Computer Network Security · Individual E-Portfolio <a class="backtop" href="#home">Back to top ↑</a></div></footer>
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const nav=document.getElementById('navlinks');
+    menuBtn.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));});
+    nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}));
+  </script>
 </body>
 </html>
